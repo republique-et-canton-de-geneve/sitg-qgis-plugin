@@ -75,8 +75,8 @@ class QsitgGeocoderInterface(QgsGeocoderInterface):
                 crs=EPSG_4326,
             )
             result.setDescription(f"{hit['postalCode']} {hit['locality']} [{hit['administrativeDivision']}]")
-            # if Qgis.QGIS_VERSION_INT >= 40400: # setIcon was added in QGIS 4.4 (by Alessandro :-) ) - we leave the error to see if CI catches it
-            result.setIcon(ICON_GE)
+            if Qgis.QGIS_VERSION_INT >= 40400:  # setIcon was added in QGIS 4.4 (by Alessandro :-) )
+                result.setIcon(ICON_GE)
             results.append(result)
 
         return results

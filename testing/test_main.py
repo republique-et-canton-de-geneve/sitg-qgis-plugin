@@ -110,6 +110,7 @@ class MainTests(unittest.TestCase):
         if not len(finished):
             finished.wait(10000)
 
+        # FIXME: for some reason, the root error displays when running docker locally but not on gitlab ci...
         self.assertTrue(
             len(found) > 0,
             "Found no results, there was likely an error in geocodeString (which may not show in the test logs)",
