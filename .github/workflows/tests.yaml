@@ -12,6 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         qgis_image:
+          - qgis/qgis:4.4
           - qgis/qgis:4.2
           - qgis/qgis:3.44
 

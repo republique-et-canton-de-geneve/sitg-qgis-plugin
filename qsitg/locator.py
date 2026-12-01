@@ -21,6 +21,8 @@ from qgis.PyQt.QtCore import QUrl, QUrlQuery
 from qgis.PyQt.QtNetwork import QNetworkRequest
 from qgis.utils import iface
 
+from .icons import ICON_GE
+
 EGID_EGRID_PATTERN = r"^(?:CH)?\d+$"
 EPSG_4326 = QgsCoordinateReferenceSystem("EPSG:4326")
 
@@ -73,8 +75,8 @@ class QsitgGeocoderInterface(QgsGeocoderInterface):
                 crs=EPSG_4326,
             )
             result.setDescription(f"{hit['postalCode']} {hit['locality']} [{hit['administrativeDivision']}]")
-            # Icons aren't supported yet (see https://github.com/qgis/QGIS/issues/67498)
-            # result.setIcon(...)
+            if Qgis.QGIS_VERSION_INT >= 40400:  # setIcon was added in QGIS 4.4 (by Alessandro :-) )
+                result.setIcon(ICON_GE)
             results.append(result)
 
         return results

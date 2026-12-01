@@ -6,19 +6,18 @@ import webbrowser
 from qgis.core import Qgis, QgsApplication, QgsAuthMethodConfig, QgsMessageLog, QgsSettings
 from qgis.gui import QgisInterface
 from qgis.PyQt.QtCore import QItemSelectionModel, Qt
-from qgis.PyQt.QtGui import QIcon, QPixmap
+from qgis.PyQt.QtGui import QPixmap
 from qgis.PyQt.QtWidgets import (
     QAction,
-    QApplication,
     QDockWidget,
     QMessageBox,
     QSplashScreen,
-    QStyle,
     QTreeView,
 )
 from qgis.utils import pluginMetadata
 
 from .config import ARCGISFEATURESERVERS, AUTH_SETTING_ID, VECTORTILES
+from .icons import ICON_GE, ICON_HELP, ICON_WEB
 from .locator import QsitgGeocoderLocatorFilter
 from .qsitg_dialog import QsitgDialog
 from .utils import log
@@ -42,25 +41,20 @@ class Qsitg:
 
     def initGui(self):
         """Create the menu entries and toolbar icons inside the QGIS GUI."""
-        icon = QIcon(os.path.join(os.path.dirname(__file__), "resources", "icon.png"))
-        web_icon = QIcon(os.path.join(os.path.dirname(__file__), "resources", "catalog.png"))
-        icon_enum = QStyle.StandardPixmap if hasattr(QStyle, "StandardPixmap") else QStyle
-        help_icon = QApplication.style().standardIcon(icon_enum.SP_TitleBarContextHelpButton)
-
         plugin_menu = self.iface.pluginMenu()
         if plugin_menu is None:
             raise RuntimeError("couldn't load plugin menu")
-        self.menu = plugin_menu.addMenu(icon, f"{self.get_metadata_name} - v{self.get_metadata_version}")
+        self.menu = plugin_menu.addMenu(ICON_GE, f"{self.get_metadata_name} - v{self.get_metadata_version}")
 
-        self.action_about = QAction(icon, "À propos du SITG...")
+        self.action_about = QAction(ICON_GE, "À propos du SITG...")
         self.action_about.triggered.connect(self.run_about)
         self.menu.addAction(self.action_about)
 
-        self.action_catalog = QAction(web_icon, "Ouvrir le portail du SITG dans le navigateur")
+        self.action_catalog = QAction(ICON_WEB, "Ouvrir le portail du SITG dans le navigateur")
         self.action_catalog.triggered.connect(self.run_open_catalog)
         self.menu.addAction(self.action_catalog)
 
-        self.action_guide = QAction(help_icon, "Ouvrir le guide d'utilisation dans le navigateur")
+        self.action_guide = QAction(ICON_HELP, "Ouvrir le guide d'utilisation dans le navigateur")
         self.action_guide.triggered.connect(self.run_open_guide)
         self.menu.addAction(self.action_guide)
 
