@@ -22,7 +22,7 @@ loadPlugin("qsitg")
 startPlugin("qsitg")
 
 # Run the tests
-exit_code = pytest.main(["/testing/", "-vv"])
+exit_code = pytest.main(["/testing/", "-vv", "-s"])
 
 # Exit with code
 print(f"Finished tests. Exit code: {exit_code}")
